@@ -104,7 +104,7 @@ Check that Prometheus is running as expected
 
 `sudo systemctl status prometheus.service`
 
-The output should be similar to the screenshot below:
+The output should be similar to the screenshot below, as long as the service shows active rather than failed/stopped, it is likely to be running as required:
 
 ![](https://i.imgur.com/AYUysBa.png)
 
@@ -180,6 +180,23 @@ Check that Prometheus node_exporter is running as expected
 
 `sudo systemctl status prometheus.service`
 
-The output should be similar to the screenshot below:
+The output should be similar to the screenshot below, as long as the service shows active rather than failed/stopped, it is likely to be running as required:
 
 ![](https://i.imgur.com/UNZPNGH.png)
+
+
+## Testing
+
+Open a web browser on a device with access to your server. Navigate to http://<server_ip>:9090/targets
+
+You should be presented with the Prometheus web interface and some information showing if the node_exporter is working correctly or not:
+
+![](https://i.imgur.com/Mubcc1o.png)
+
+If everything appears to be ok, you can navigate to http://<server_ip>:9090/metrics and test run some metrics by selecting a metric in the dropdown and clicking 'Execute.' If a value is returned, your Prometheus install is working as intended.
+
+![](https://i.imgur.com/K2qflOh.png)
+
+## Dashboards - Grafana
+
+In order to build dashboards that use the data from your Prometheus install a Grafana deployment is required. Please see the other guides for how to install a Grafana instance and import node_exporter dashboards.
