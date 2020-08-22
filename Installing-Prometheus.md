@@ -12,13 +12,12 @@ This diagram below illustrates the two basic components to be installed on the s
 
 ![](https://i.imgur.com/1pIQXJa.png)
 
-## Installation
+## Installation - Prometheus
 ### User creation
-Create a user specifically for prometheus and a user specifically for node_exporter. This is a more secure way of running the new services.
+Create a user specifically for prometheus. This is a more secure way of running the new service.
 
 `sudo useradd --no-create-home --shell /bin/false prometheus`
 
-`sudo useradd --no-create-home --shell /bin/false node_exporter`
 
 ### Create Prometheus directories
 Create the directories that Prometheus files will be installed to
@@ -111,6 +110,9 @@ The output should be similar to the screenshot below:
 ![](https://i.imgur.com/AYUysBa.png)
 
 
+## Installation - Prometheus node_exporter
+Create a user specifically for prometheus node_ex[prter. This is a more secure way of running the new service.
 
+`sudo useradd --no-create-home --shell /bin/false node_exporter`
 
 
