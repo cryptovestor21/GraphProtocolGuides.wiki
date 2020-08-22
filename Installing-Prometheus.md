@@ -44,6 +44,7 @@ Download the latest release of Prometheus from Github
 
 Extract the downloaded archive and move the files to the install directories created earlier
 
+    cd /tmp/prometheus
     tar xvf prometheus*.tar.gz
     cd prometheus*/
     sudo mv prometheus promtool /usr/local/bin/
