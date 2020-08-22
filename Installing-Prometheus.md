@@ -139,13 +139,33 @@ Clean up the temp files
     cd ~/
     rm -rf /tmp/prometheus
 
+### Add a Prometheus scrape job to the Prometheus configuration in /etc/prometheus/prometheus.yml
+
+In order for the Prometheus service to pick up the metrics provided by the node_exporter service, we need to instruct Prometheus on where to scrape the metrics from. node_exporter listens on localhost:9100 so we will add this as a scrape job to prometheus.yml:
+
+`sudo nano /etc/prometheus/prometheus.yml`
+
+Use the cursor keys to move to the bottom of the file to the `scrape_configs:` section.
+
+Add the following scrape job to the bottom of the file (take care to preserve the formatting, or Prometheus will throw an error when trying to read it)
+
+      - job_name: 'node_exporter'
+        static_configs:
+          - targets: ['localhost:9100']
+
+When the text is added, your prometheus.yml should look something like the picture below:
+
+![](https://i.imgur.com/pQiNU7N.png)
+
+press `ctrl+x`. Nano will ask if you want to write your changes. Press `y` and then press `enter` to write the file.
+
 ### Create a systemd configuration file
 We want to run Prometheus node_exporter as a systemd service so that it will automatically restart itself if it crashes, and to make it easy to start and stop the Prometheus node_exporter service.
 
     sudo tee /etc/systemd/system/node_exporter.service<<EOF
 
     [Unit]
-    Description=Prometheus
+    Description=node_exporter
     Documentation=https://prometheus.io/docs/introduction/overview/
     Wants=network-online.target
     After=network-online.target
