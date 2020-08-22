@@ -56,10 +56,10 @@ sudo mv consoles/ console_libraries/ /etc/prometheus/
 ```
 
 Clean up the temp files
-
-    cd ~/
-    rm -rf /tmp/prometheus`
-
+```
+cd ~/
+rm -rf /tmp/prometheus
+```
 ### Create a systemd configuration file
 We want to run Prometheus as a systemd service so that it will automatically restart itself if it crashes, and to make it easy to start and stop the Prometheus service.
 
