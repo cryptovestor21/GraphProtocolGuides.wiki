@@ -50,6 +50,15 @@ Extract the downloaded archive and move the files to the install directories cre
     mv prometheus.yml  /etc/prometheus/prometheus.yml
     mv consoles/ console_libraries/ /etc/prometheus/`
 
+Change the user and group ownership to the prometheus user
+
+`sudo chown -R prometheus:prometheus /usr/local/bin/prometheus`
+
+`sudo chown -R prometheus:prometheus /usr/local/bin/promtool`
+
+`sudo chown -R prometheus:prometheus /etc/prometheus/consoles`
+
+`sudo chown -R prometheus:prometheus /etc/prometheus/console_libraries`
 
 Clean up the temp files
 
@@ -111,8 +120,31 @@ The output should be similar to the screenshot below:
 
 
 ## Installation - Prometheus node_exporter
-Create a user specifically for prometheus node_ex[prter. This is a more secure way of running the new service.
+Create a user specifically for prometheus node_exporter. This is a more secure way of running the new service.
 
 `sudo useradd --no-create-home --shell /bin/false node_exporter`
 
+### Download Prometheus node_exporter software
+Download the latest release of Prometheus node_exporter from Github
 
+    mkdir -p /tmp/prometheus && cd /tmp/prometheus
+    curl -s https://api.github.com/repos/prometheus/node_exporter/releases/latest \
+      | grep browser_download_url \
+      | grep linux-amd64 \
+      | cut -d '"' -f 4 \
+      | wget -qi -
+
+Extract the downloaded archive and move the files to the install directories created earlier
+
+    tar xvf node_exporter*.tar.gz
+    cd node_exporter*/
+    mv node_exporter /usr/local/bin/
+
+Change the user and group ownership to the node_exporter user
+
+`sudo chown -R node_exporter:node_exporter /usr/local/bin/node_exporter`
+
+Clean up the temp files
+
+    cd ~/
+    rm -rf /tmp/prometheus
