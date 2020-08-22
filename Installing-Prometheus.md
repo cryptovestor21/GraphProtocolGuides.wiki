@@ -41,6 +41,7 @@ Download the latest release of Prometheus from Github
       | grep linux-amd64 \
       | cut -d '"' -f 4 \
       | wget -qi -
+    
 
 Extract the downloaded archive and move the files to the install directories created earlier
 
