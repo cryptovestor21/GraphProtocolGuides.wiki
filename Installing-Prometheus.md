@@ -16,7 +16,7 @@ This diagram below illustrates the two basic components to be installed on the s
 ### User creation
 Create a user specifically for prometheus. This is a more secure way of running the new service.
 
-````
+```
 sudo useradd --no-create-home --shell /bin/false prometheus
 ```
 
