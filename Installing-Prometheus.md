@@ -219,7 +219,6 @@ sudo chown -R node_exporter:node_exporter /usr/local/bin/node_exporter
 ```
 
 Reload the systemd daemon to include the new service configuration
-
 ```
 sudo systemctl daemon-reload
 ```
@@ -228,13 +227,12 @@ Restart the Prometheus service so it registers the changes to prometheus.yml
 sudo systemctl restart prometheus.service
 ```
 Start the Prometheus node_exporter service
-
 ```
-sudo systemctl start node_exporter
-
+sudo systemctl start node_exporter.service
+```
 Check that Prometheus node_exporter is running as expected
-
-`sudo systemctl status prometheus.service
+```
+sudo systemctl status node_exporter.service
 ```
 
 The output should be similar to the screenshot below, as long as the service shows active rather than failed/stopped, it is likely to be running as required:
