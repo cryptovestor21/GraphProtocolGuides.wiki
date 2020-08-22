@@ -205,7 +205,7 @@ We want to run Prometheus node_exporter as a systemd service so that it will aut
     ExecReload=/bin/kill -HUP $MAINPID
     ExecStart=/usr/local/bin/node_exporter
     
-    SyslogIdentifier=prometheus
+    SyslogIdentifier=node_exporter
     Restart=always
     
     [Install]
