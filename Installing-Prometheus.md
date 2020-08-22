@@ -35,13 +35,13 @@ Make the user "prometheus" the owner of the new folders
 ### Download Prometheus software
 Download the latest release of Prometheus from Github
 
-    mkdir -p /tmp/prometheus && cd /tmp/prometheus
-    curl -s https://api.github.com/repos/prometheus/prometheus/releases/latest \
-      | grep browser_download_url \
-      | grep linux-amd64 \
-      | cut -d '"' -f 4 \
-      | wget -qi -
-    
+```mkdir -p /tmp/prometheus && cd /tmp/prometheus
+curl -s https://api.github.com/repos/prometheus/prometheus/releases/latest \
+  | grep browser_download_url \
+  | grep linux-amd64 \
+  | cut -d '"' -f 4 \
+  | wget -qi -
+```    
 
 Extract the downloaded archive and move the files to the install directories created earlier
 
