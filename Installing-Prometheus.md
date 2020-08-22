@@ -244,9 +244,9 @@ The output should be similar to the screenshot below, as long as the service sho
 
 Open a web browser on a device with access to your server. Navigate to http://<server_ip>:9090/targets
 
-You should be presented with the Prometheus web interface and some information showing if the node_exporter is working correctly or not:
+You should be presented with the Prometheus web interface and some information showing if the prometheus and node_exporter endpoints are working correctly or not:
 
-![](https://i.imgur.com/Mubcc1o.png)
+![](https://i.imgur.com/M59yy5K.png)
 
 If everything appears to be ok, you can navigate to http://<server_ip>:9090/metrics and test run some metrics by selecting a metric in the dropdown and clicking 'Execute.' If a value is returned, your Prometheus install is working as intended.
 
