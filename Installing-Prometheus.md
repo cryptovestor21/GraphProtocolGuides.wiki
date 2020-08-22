@@ -10,3 +10,4 @@ This guide is not intended for absolute beginners. It assumes some knowledge of 
 ## Overview
 This diagram below illustrates the two basic components to be installed on the server - Prometheus service and the Prometheus node_exporter service. The Grafana server, which is responsible for serving the dashboards that will display the server metrics, is covered in the Grafana guide in the wiki.
 
+![](https://i.imgur.com/1pIQXJa.png)
