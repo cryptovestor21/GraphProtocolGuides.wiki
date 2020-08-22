@@ -223,11 +223,14 @@ Reload the systemd daemon to include the new service configuration
 ```
 sudo systemctl daemon-reload
 ```
-
+Restart the Prometheus service so it registers the changes to prometheus.yml
+```
+sudo systemctl restart prometheus.service
+```
 Start the Prometheus node_exporter service
 
 ```
-sudo systemctl start node_exporter`
+sudo systemctl start node_exporter
 
 Check that Prometheus node_exporter is running as expected
 
