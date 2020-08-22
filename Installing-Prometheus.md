@@ -50,16 +50,6 @@ Extract the downloaded archive and move the files to the install directories cre
     mv prometheus.yml  /etc/prometheus/prometheus.yml
     mv consoles/ console_libraries/ /etc/prometheus/`
 
-Change the user and group ownership to the prometheus user
-
-`sudo chown -R prometheus:prometheus /usr/local/bin/prometheus`
-
-`sudo chown -R prometheus:prometheus /usr/local/bin/promtool`
-
-`sudo chown -R prometheus:prometheus /etc/prometheus/consoles`
-
-`sudo chown -R prometheus:prometheus /etc/prometheus/console_libraries`
-
 Clean up the temp files
 
     cd ~/
@@ -148,3 +138,48 @@ Clean up the temp files
 
     cd ~/
     rm -rf /tmp/prometheus
+
+### Create a systemd configuration file
+We want to run Prometheus node_exporter as a systemd service so that it will automatically restart itself if it crashes, and to make it easy to start and stop the Prometheus node_exporter service.
+
+    sudo tee /etc/systemd/system/node_exporter.service<<EOF
+
+    [Unit]
+    Description=Prometheus
+    Documentation=https://prometheus.io/docs/introduction/overview/
+    Wants=network-online.target
+    After=network-online.target
+    
+    [Service]
+    Type=simple
+    User=node_exporter
+    Group=node_exporter
+    ExecReload=/bin/kill -HUP $MAINPID
+    ExecStart=/usr/local/bin/node_exporter
+    
+    SyslogIdentifier=prometheus
+    Restart=always
+    
+    [Install]
+    WantedBy=multi-user.target
+    EOF
+
+Set the correct ownership for the new files
+
+`sudo chown -R node_exporter:node_exporter /usr/local/bin/node_exporter`
+
+Reload the systemd daemon to include the new service configuration
+
+`sudo systemctl daemon-reload`
+
+Start the Prometheus node_exporter service
+
+`sudo systemctl start node_exporter`
+
+Check that Prometheus node_exporter is running as expected
+
+`sudo systemctl status prometheus.service`
+
+The output should be similar to the screenshot below:
+
+![](https://i.imgur.com/UNZPNGH.png)
