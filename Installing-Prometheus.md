@@ -52,8 +52,7 @@ tar xvf prometheus*.tar.gz
 cd prometheus*/
 sudo mv prometheus promtool /usr/local/bin/
 sudo mv prometheus.yml  /etc/prometheus/prometheus.yml
-sudo mv consoles/ console_libraries/ /etc/prometheus/
-
+sudo mv consoles/ console_libraries/ /etc/prometheus/  
 ```
 
 Clean up the temp files
