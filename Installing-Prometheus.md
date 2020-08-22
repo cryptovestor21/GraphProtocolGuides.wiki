@@ -111,7 +111,7 @@ sudo systemctl daemon-reload
 Start the Prometheus service
 
 ```
-sudo systemctl start prometheus
+sudo systemctl start prometheus.service
 ```
 
 Check that Prometheus is running as expected
@@ -124,6 +124,10 @@ The output should be similar to the screenshot below, as long as the service sho
 
 ![](https://i.imgur.com/AYUysBa.png)
 
+Enable the Prometheus service so it will restart if it fails
+```
+sudo systemctl enable prometheus.service
+```
 
 ## Installation - Prometheus node_exporter
 Create a user specifically for prometheus node_exporter. This is a more secure way of running the new service.
