@@ -16,21 +16,31 @@ This diagram below illustrates the two basic components to be installed on the s
 ### User creation
 Create a user specifically for prometheus. This is a more secure way of running the new service.
 
-`sudo useradd --no-create-home --shell /bin/false prometheus`
+````
+sudo useradd --no-create-home --shell /bin/false prometheus
+```
 
 
 ### Create Prometheus directories
 Create the directories that Prometheus files will be installed to
 
-`sudo mkdir /etc/prometheus`
+```
+sudo mkdir /etc/prometheus
+```
 
-`sudo mkdir /var/lib/prometheus`
+```
+sudo mkdir /var/lib/prometheus
+```
 
 Make the user "prometheus" the owner of the new folders
 
-`sudo chown -R prometheus:prometheus /etc/prometheus`
+```
+sudo chown -R prometheus:prometheus /etc/prometheus
+```
 
-`sudo chown -R prometheus:prometheus /var/lib/prometheus`
+```
+sudo chown -R prometheus:prometheus /var/lib/prometheus
+```
 
 ### Download Prometheus software
 Download the latest release of Prometheus from Github
@@ -91,23 +101,24 @@ We want to run Prometheus as a systemd service so that it will automatically res
     WantedBy=multi-user.target
     EOF
 
-Set the correct ownership for the new files
-
-    for i in rules rules.d files_sd; do sudo chown -R prometheus:prometheus /etc/prometheus/${i}; done
-    for i in rules rules.d files_sd; do sudo chmod -R 775 /etc/prometheus/${i}; done
-    sudo chown -R prometheus:prometheus /var/lib/prometheus/
 
 Reload the systemd daemon to include the new service configuration
 
-`sudo systemctl daemon-reload`
+```
+sudo systemctl daemon-reload
+```
 
 Start the Prometheus service
 
-`sudo systemctl start prometheus`
+```
+sudo systemctl start prometheus
+```
 
 Check that Prometheus is running as expected
 
-`sudo systemctl status prometheus.service`
+```
+sudo systemctl status prometheus.service
+```
 
 The output should be similar to the screenshot below, as long as the service shows active rather than failed/stopped, it is likely to be running as required:
 
@@ -117,38 +128,46 @@ The output should be similar to the screenshot below, as long as the service sho
 ## Installation - Prometheus node_exporter
 Create a user specifically for prometheus node_exporter. This is a more secure way of running the new service.
 
-`sudo useradd --no-create-home --shell /bin/false node_exporter`
+```
+sudo useradd --no-create-home --shell /bin/false node_exporter
+```
 
 ### Download Prometheus node_exporter software
 Download the latest release of Prometheus node_exporter from Github
-
-    mkdir -p /tmp/prometheus && cd /tmp/prometheus
-    curl -s https://api.github.com/repos/prometheus/node_exporter/releases/latest \
-      | grep browser_download_url \
-      | grep linux-amd64 \
-      | cut -d '"' -f 4 \
-      | wget -qi -
-
+```
+mkdir -p /tmp/prometheus && cd /tmp/prometheus
+curl -s https://api.github.com/repos/prometheus/node_exporter/releases/latest \
+  | grep browser_download_url \
+  | grep linux-amd64 \
+  | cut -d '"' -f 4 \
+  | wget -qi -
+```
 Extract the downloaded archive and move the files to the install directories created earlier
-
-    tar xvf node_exporter*.tar.gz
-    cd node_exporter*/
-    mv node_exporter /usr/local/bin/
+```
+cd /tmp/prometheus
+tar xvf node_exporter*.tar.gz
+cd node_exporter*/
+mv node_exporter /usr/local/bin/
+```
 
 Change the user and group ownership to the node_exporter user
 
-`sudo chown -R node_exporter:node_exporter /usr/local/bin/node_exporter`
+```
+sudo chown -R node_exporter:node_exporter /usr/local/bin/node_exporter
+```
 
 Clean up the temp files
-
-    cd ~/
-    rm -rf /tmp/prometheus
-
+```
+cd ~/
+rm -rf /tmp/prometheus
+```
 ### Add a Prometheus scrape job to the Prometheus configuration in /etc/prometheus/prometheus.yml
 
 In order for the Prometheus service to pick up the metrics provided by the node_exporter service, we need to instruct Prometheus on where to scrape the metrics from. node_exporter listens on localhost:9100 so we will add this as a scrape job to prometheus.yml:
 
-`sudo nano /etc/prometheus/prometheus.yml`
+```
+sudo nano /etc/prometheus/prometheus.yml
+```
 
 Use the cursor keys to move to the bottom of the file to the `scrape_configs:` section.
 
@@ -191,19 +210,25 @@ We want to run Prometheus node_exporter as a systemd service so that it will aut
 
 Set the correct ownership for the new files
 
-`sudo chown -R node_exporter:node_exporter /usr/local/bin/node_exporter`
+```
+sudo chown -R node_exporter:node_exporter /usr/local/bin/node_exporter
+```
 
 Reload the systemd daemon to include the new service configuration
 
-`sudo systemctl daemon-reload`
+```
+sudo systemctl daemon-reload
+```
 
 Start the Prometheus node_exporter service
 
-`sudo systemctl start node_exporter`
+```
+sudo systemctl start node_exporter`
 
 Check that Prometheus node_exporter is running as expected
 
-`sudo systemctl status prometheus.service`
+`sudo systemctl status prometheus.service
+```
 
 The output should be similar to the screenshot below, as long as the service shows active rather than failed/stopped, it is likely to be running as required:
 
