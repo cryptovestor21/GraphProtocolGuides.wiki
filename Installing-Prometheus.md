@@ -183,7 +183,7 @@ Add the following scrape job to the bottom of the file (take care to preserve th
 
 When the text is added, your prometheus.yml should look something like the picture below:
 
-![](https://i.imgur.com/pQiNU7N.png)
+![](https://i.imgur.com/kAyjrJr.png)
 
 press `ctrl+x`. Nano will ask if you want to write your changes. Press `y` and then press `enter` to write the file.
 
