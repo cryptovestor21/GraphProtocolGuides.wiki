@@ -237,7 +237,7 @@ sudo systemctl status node_exporter.service
 
 The output should be similar to the screenshot below, as long as the service shows active rather than failed/stopped, it is likely to be running as required:
 
-![](https://i.imgur.com/UNZPNGH.png)
+![](https://i.imgur.com/W7lnMdm.png)
 
 
 ## Testing
