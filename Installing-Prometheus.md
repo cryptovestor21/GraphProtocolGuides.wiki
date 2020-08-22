@@ -239,7 +239,10 @@ The output should be similar to the screenshot below, as long as the service sho
 
 ![](https://i.imgur.com/W7lnMdm.png)
 
-
+Enable the Prometheus node_exporter service so it will restart if it fails
+```
+sudo systemctl enable node_exporter.service
+```
 ## Testing
 
 Open a web browser on a device with access to your server. Navigate to http://<server_ip>:9090/targets
