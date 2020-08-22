@@ -151,7 +151,7 @@ Extract the downloaded archive and move the files to the install directories cre
 cd /tmp/prometheus
 tar xvf node_exporter*.tar.gz
 cd node_exporter*/
-mv node_exporter /usr/local/bin/
+sudo mv node_exporter /usr/local/bin/
 ```
 
 Change the user and group ownership to the node_exporter user
