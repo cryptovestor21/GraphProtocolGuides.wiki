@@ -16,7 +16,7 @@ This diagram below illustrates the two basic components to be installed on the s
 ### User creation
 Create a user specifically for prometheus and a user specifically for node_exporter. This is a more secure way of running the new services.
 
-`sudo useradd --no-create-home --shell /bin/false prometheus` 
+`sudo useradd --no-create-home --shell /bin/false prometheus`
 
 `sudo useradd --no-create-home --shell /bin/false node_exporter`
 
@@ -36,57 +36,79 @@ Make the user "prometheus" the owner of the new folders
 ### Download Prometheus software
 Download the latest release of Prometheus from Github
 
-`mkdir -p /tmp/prometheus && cd /tmp/prometheus
-curl -s https://api.github.com/repos/prometheus/prometheus/releases/latest \
-  | grep browser_download_url \
-  | grep linux-amd64 \
-  | cut -d '"' -f 4 \
-  | wget -qi -`
+    mkdir -p /tmp/prometheus && cd /tmp/prometheus
+    curl -s https://api.github.com/repos/prometheus/prometheus/releases/latest \
+      | grep browser_download_url \
+      | grep linux-amd64 \
+      | cut -d '"' -f 4 \
+      | wget -qi -
 
 Extract the downloaded archive and move the files to the install directories created earlier
 
-`tar xvf prometheus*.tar.gz
-cd prometheus*/
-mv prometheus promtool /usr/local/bin/
-mv prometheus.yml  /etc/prometheus/prometheus.yml
-mv consoles/ console_libraries/ /etc/prometheus/`
+    tar xvf prometheus*.tar.gz
+    cd prometheus*/
+    mv prometheus promtool /usr/local/bin/
+    mv prometheus.yml  /etc/prometheus/prometheus.yml
+    mv consoles/ console_libraries/ /etc/prometheus/`
 
 
 Clean up the temp files
 
-`cd ~/
-rm -rf /tmp/prometheus`
+    cd ~/
+    rm -rf /tmp/prometheus`
 
 ### Create a systemd configuration file
 We want to run Prometheus as a systemd service so that it will automatically restart itself if it crashes, and to make it easy to start and stop the Prometheus service.
 
-    `sudo tee /etc/systemd/system/prometheus.service<<EOF
+    sudo tee /etc/systemd/system/prometheus.service<<EOF
 
-[Unit]
-Description=Prometheus
-Documentation=https://prometheus.io/docs/introduction/overview/
-Wants=network-online.target
-After=network-online.target
+    [Unit]
+    Description=Prometheus
+    Documentation=https://prometheus.io/docs/introduction/overview/
+    Wants=network-online.target
+    After=network-online.target
+    
+    [Service]
+    Type=simple
+    User=prometheus
+    Group=prometheus
+    ExecReload=/bin/kill -HUP $MAINPID
+    ExecStart=/usr/local/bin/prometheus \
+      --config.file=/etc/prometheus/prometheus.yml \
+      --storage.tsdb.path=/var/lib/prometheus \
+      --web.console.templates=/etc/prometheus/consoles \
+      --web.console.libraries=/etc/prometheus/console_libraries \
+      --web.listen-address=0.0.0.0:9090 \
+      --web.external-url=
+    
+    SyslogIdentifier=prometheus
+    Restart=always
+    
+    [Install]
+    WantedBy=multi-user.target
+    EOF
 
-[Service]
-Type=simple
-User=prometheus
-Group=prometheus
-ExecReload=/bin/kill -HUP $MAINPID
-ExecStart=/usr/local/bin/prometheus \
-  --config.file=/etc/prometheus/prometheus.yml \
-  --storage.tsdb.path=/var/lib/prometheus \
-  --web.console.templates=/etc/prometheus/consoles \
-  --web.console.libraries=/etc/prometheus/console_libraries \
-  --web.listen-address=0.0.0.0:9090 \
-  --web.external-url=
+Set the correct ownership for the new files
 
-SyslogIdentifier=prometheus
-Restart=always
+    for i in rules rules.d files_sd; do sudo chown -R prometheus:prometheus /etc/prometheus/${i}; done
+    for i in rules rules.d files_sd; do sudo chmod -R 775 /etc/prometheus/${i}; done
+    sudo chown -R prometheus:prometheus /var/lib/prometheus/
 
-[Install]
-WantedBy=multi-user.target
-    EOF`
+Reload the systemd daemon to include the new service configuration
+
+`sudo systemctl daemon-reload`
+
+Start the Prometheus service
+
+`sudo systemctl start prometheus`
+
+Check that Prometheus is running as expected
+
+`sudo systemctl status prometheus.service`
+
+The output should be similar to the screenshot below:
+
+![](https://i.imgur.com/AYUysBa.png)
 
 
 
