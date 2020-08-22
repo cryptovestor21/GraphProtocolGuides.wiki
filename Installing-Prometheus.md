@@ -48,7 +48,7 @@ Extract the downloaded archive and move the files to the install directories cre
     cd prometheus*/
     sudo mv prometheus promtool /usr/local/bin/
     sudo mv prometheus.yml  /etc/prometheus/prometheus.yml
-    sudo mv consoles/ console_libraries/ /etc/prometheus/`
+    sudo mv consoles/ console_libraries/ /etc/prometheus/
 
 Clean up the temp files
 
