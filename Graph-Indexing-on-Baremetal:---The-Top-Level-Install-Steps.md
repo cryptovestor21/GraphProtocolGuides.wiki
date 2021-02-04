@@ -1,4 +1,4 @@
-* [Decide on your Architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture)
+* [Decide on your Indexing Architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture)
    * How many graph nodes
    * How many query nodes
    * Ethereum node
