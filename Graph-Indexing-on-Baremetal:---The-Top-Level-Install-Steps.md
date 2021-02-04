@@ -1,4 +1,4 @@
-1. [Decide on your Architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture)
+[Decide on your Architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture)
    * How many graph nodes
    * How many query nodes
    * Ethereum node
@@ -6,15 +6,15 @@
    * ipfs
 
 
-2. [Compile and Configure graph nodes and query nodes for Startup](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Compile-and-Configure-graph-nodes-and-query-nodes-for-Startup)
+[Compile and Configure graph nodes and query nodes for Startup](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Compile-and-Configure-graph-nodes-and-query-nodes-for-Startup)
 
-3. [Install and Configure graph indexer Components for Startup](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Install-and-Configure-graph-indexer-Components-for-Startup)
+[Install and Configure graph indexer Components for Startup](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Install-and-Configure-graph-indexer-Components-for-Startup)
    * graph-cli
    * indexer-cli
    * indexer-agent
    * indexer-service
 
-4. [Indexer Infrastructure Testing](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Indexer-Infrastructure-Testing)
+[Indexer Infrastructure Testing](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Indexer-Infrastructure-Testing)
    * testnet signup
    * setting operators, funding operator account
    * graph indexer status
