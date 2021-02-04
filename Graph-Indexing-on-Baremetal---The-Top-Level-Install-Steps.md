@@ -15,6 +15,8 @@
    * indexer-service
 
 4. Testing
+   * testnet signup
+   * setting operators, funding operator account
    * graph indexer status
    * setting an agent rule to start syncing
    * 
