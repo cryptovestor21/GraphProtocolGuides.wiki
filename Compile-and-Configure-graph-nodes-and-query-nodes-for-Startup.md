@@ -1,4 +1,4 @@
-# Graph-node Baremetal Install Guide
+# Compile and Configure graph nodes and query nodes for Startup
 This guide provides instructions for:
 * Compiling graph-node from source
 * Installing postgresql
