@@ -1,4 +1,7 @@
 * [Decide on your Indexing Architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture)
+   * Physical servers? Hypervisors?
+   * Storage
+   * Redundancy and Disaster Recovery
    * How many graph nodes
    * How many query nodes
    * Ethereum node
