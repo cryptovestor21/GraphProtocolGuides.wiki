@@ -19,7 +19,7 @@ Here is my existing disk redundancy strategy
 * Ethereum node - 8x 2TB Gen4 nvmw in a ZFS pool, RAID0 (no disk-level redundancy, maximum performance - this may be changed to RAID-Z1 depending on chain growth trend)
 
 Here is my existing backup strategy
-* Database, graph nodes, indexer agent, indexer service - Daily ZFS snapshots, weekly full (live) backups to a spinner, replicated to NAS - full live backups will move to daily when more NAS capacity is added
+* Database, graph nodes, indexer agent, indexer service - Daily ZFS snapshots, weekly full (live) backups to a spinner (3 backups retained per vm/container), replicated to NAS - full live backups will move to daily when more NAS capacity is added
 * Ethereum node - Eth chain database rsync'd to NAS daily - future plans to do rsync via the rsync daemon (constantly syncing)
 
 Here is my disaster recovery strategy
