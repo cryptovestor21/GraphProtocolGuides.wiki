@@ -11,7 +11,7 @@ Fastest, most redundant storage within budget. With a single database you will b
 #### Ethereum Node
 In order to support all types of subgraphs an Indexer needs access to an Ethereum Archive node with tracing. Usually this is an OpenEthereum node. Using the fastest storage, many cpus and a lot of memory, this will take weeks to months to sync from scratch. As of early February 2021, an OE Archive node with tracing takes up 6.23TiB of storage. There are alternative third party options such as Infura, Alchemy, Chainstack and many others, but these services are relatively expensive compared to managing your own node - well over $1000 per month.
 
-#### Redundancy and Disaster Recovery
+### Redundancy and Disaster Recovery
 Disk layer redundancy can be very expensive for the database and Ethereum node, because both require very fast storage in large quantities. Indexers will often sacrifice disk redundancy for total storage capacity and IOPS/throughput simply because of the huge performance and capacity requirements of an Ethereum Archive node with tracing. My recommendation would be to find a happy medium between ultimate disk redundancy and a battle-tested backup schedule that covers both the vm,container and applications layers - how you choose to add redundancy and disaster recovery features **will** have a significant impact on your business bottom line and the speed at which you can recover from a disaster.
 
 Here is my existing disk redundancy strategy
@@ -21,5 +21,8 @@ Here is my existing disk redundancy strategy
 Here is my existing backup strategy
 * Database, graph nodes, indexer agent, indexer service - Daily ZFS snapshots, weekly full (live) backups to a spinner, replicated to NAS - full live backups will move to daily when more NAS capacity is added
 * Ethereum node - Eth chain database rsync'd to NAS daily - future plans to do rsync via the rsync daemon (constantly syncing)
+
+Here is my disaster recovery strategy
+On-site DR - Running two near-identical host servers, compute loads can be migrated between the servers using the Hypervisor. Automated migration and a shared SAN are planned for the future.
 
 
