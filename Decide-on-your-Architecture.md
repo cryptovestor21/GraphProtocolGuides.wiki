@@ -14,15 +14,21 @@ In order to support all types of subgraphs an Indexer needs access to an Ethereu
 ### Redundancy and Disaster Recovery
 Disk layer redundancy can be very expensive for the database and Ethereum node, because both require very fast storage in large quantities. Indexers will often sacrifice disk redundancy for total storage capacity and IOPS/throughput simply because of the huge performance and capacity requirements of an Ethereum Archive node with tracing. My recommendation would be to find a happy medium between ultimate disk redundancy and a battle-tested backup schedule that covers both the vm,container and applications layers - how you choose to add redundancy and disaster recovery features **will** have a significant impact on your business bottom line and the speed at which you can recover from a disaster.
 
-Here is my existing disk redundancy strategy
+Example minimum viable disk redundancy strategy
 * Database, graph nodes, indexer agent, indexer service - 4x 2TB Gen4 nvme in a ZFS pool, RAID-Z1 (can withstand one disk failure out of the four in the pool)
-* Ethereum node - 8x 2TB Gen4 nvmw in a ZFS pool, RAID0 (no disk-level redundancy, maximum performance - this may be changed to RAID-Z1 depending on chain growth trend)
+* Ethereum node - 8x 2TB Gen4 nvme in a ZFS pool, RAID0 (no disk-level redundancy, maximum performance - ideally this should be RAID-Z2 minimum (can withstand two disk failures out of the eight, if budget can stretch to it.)
 
-Here is my existing backup strategy
-* Database, graph nodes, indexer agent, indexer service - Daily ZFS snapshots, weekly full (live) backups to a spinner (3 backups retained per vm/container), replicated to NAS - full live backups will move to daily when more NAS capacity is added
+Note: Above is **minimum viable strategy.** The ideal local disk redundancy strategy would be full mirrors, so a full disk set failure can be tolerated. However this is prohibitively expensive for the high performance storage needed for alot of the Graph infrastructure. There are many other potential configurations, this is just one example.
+
+Example minimum viable backup strategy
+* Database, graph nodes, indexer agent, indexer service - Daily PGDump, Daily ZFS snapshots, weekly full (live) backups to a spinner (3 backups retained per vm/container), replicated to NAS - ideally, live backups should be daily if NAS capacity is available
 * Ethereum node - Eth chain database rsync'd to NAS daily - future plans to do rsync via the rsync daemon (constantly syncing)
 
-Here is my disaster recovery strategy
-On-site DR - Running two near-identical host servers, compute loads can be migrated between the servers using the Hypervisor. Automated migration and a shared SAN are planned for the future.
+Example on-site catastrophic failure recovery
+Run two near-identical host servers, compute loads can be migrated between the servers using the Hypervisor. Automated migration and a shared SAN would be ideal to minimise recovery time, but not mandatory.
 
+### How many graph nodes?
+For the purposes of this guide we will deploy two graph nodes, however you can scale them horizontally as much as you like. Two nodescan provide ample capacity for indexing multiple subgraphs.
 
+### How many query nodes?
+For the purposes of thie guide we will deploy one query node. Deployming more query nodes is possible, if the level of query traffic demands it.
