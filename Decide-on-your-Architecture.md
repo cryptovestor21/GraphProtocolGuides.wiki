@@ -31,4 +31,4 @@ Run two near-identical host servers, compute loads can be migrated between the s
 For the purposes of this guide we will deploy two graph nodes, however you can scale them horizontally as much as you like. Two nodescan provide ample capacity for indexing multiple subgraphs.
 
 ### How many query nodes?
-For the purposes of thie guide we will deploy one query node. Deployming more query nodes is possible, if the level of query traffic demands it.
+For the purposes of this guide we will deploy one query node, hoever you can scale them horizontally with a load balancer if the level of query traffic demands it.
