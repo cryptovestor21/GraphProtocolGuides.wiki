@@ -1,20 +1,20 @@
 ### Physical servers? Hypervisors?
 For a baremetal Graph Indexing operation you will want to try and separate your most resource-intensive loads either with separate physical servers or high performance servers using a hypervisor. My preference is to use a hypervisor which allows an admin to run certain loads as isolated virtual machines (KVM) and other, more basic loads as Linux containers (LXC). There are pros and cons to both options, however for your more intensive loads - your Ethereum node and your Postgres Database, I would strongly recommend using physical servers or virtual machines over Linux containers. Physical servers/virtual machines have a number of benefits over containers including direct mapping to physical CPUs and access to advanced CPU features that, due to the nature of Linux containers, cannot be used by an LXC. On the other hand, containers can share spare resources so are exceptionally efficient,  highly scalable and easy to automate with very small footprints, so can be useful for components that need to scale horizontally, such as your graph nodes and indexer services. Depending on your own infrastucture and the performance of individual components, you may find that specific components required migration from container to VM if they become particularly resource-intensive e.g. when you have very high query load you might need to move your query nodes to a virtual machine.
 
-### Graph nodes (LXC)
+### Graph nodes (container)
 For the purposes of this guide we will deploy two graph nodes at 8vcpu,16GB, however you can scale them horizontally as much as you like. Two nodescan provide ample capacity for indexing multiple subgraphs.
 
-### Query nodes (LXC)
+### Query nodes (container)
 For the purposes of this guide we will deploy one query node at 8vcpu,16GB, however you can scale them horizontally with a load balancer if the level of query traffic demands it.
 
-### Indexer agent (LXC)
+### Indexer agent (container)
 You will only ever deploy one Indexer Agent per the current architecture. We will deploy one Indexer agent at 8vcpu,4GB
 
-### Indexer services (LXC)
+### Indexer services (container)
 For the purposes of this guide we will deploy two Indexer services of 8vcpu,4GB and 6 worker threads each, and we will sit them behind an nginx load balancer
 
 ### Graph database (virtual machine, Postgres12)
-32vcpu,16GB - you can start smaller than this but be prepared to expand resources if you do
+32vcpu,16GB - you can start smaller than this but be prepared to expand resources if you do.
 
 ### Eth archive node (virtual machine, OpenEthereum/v3.0.1-stable-8ca8089-20200601) 
 16vcpu,64GB - the more subgraphs you are indexing, the more resources this server will need
