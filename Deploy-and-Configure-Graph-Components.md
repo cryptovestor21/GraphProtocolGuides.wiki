@@ -1,11 +1,11 @@
-# Compile and Configure graph nodes and query nodes for Startup
+# Summary
 This guide provides instructions for:
 * Compiling graph-node from source
-* Installing postgresql
 * Configuring the startup of graph-node
 
+
 It does not provide instructions for:
-* Setting up an Ethereum archive node
+* Setting up an Ethereum archive node - it is assumed you have a suitable Ethereum node available per the guidance [here](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture) 
 * Specifics on how to configure monitoring
 
 ## Acknowledgements and Disclaimer
