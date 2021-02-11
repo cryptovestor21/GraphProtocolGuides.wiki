@@ -6,7 +6,7 @@ This guide provides instructions for:
 
 It does not provide instructions for:
 * Setting up an Ethereum archive node - it is assumed you have a suitable Ethereum node available per the guidance [here](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture) 
-* Specifics on how to configure monitoring
+* How to configure monitoring
 
 ## Acknowledgements and Disclaimer
 The contents of this guide has been pulled together from a variety of sources. It has been tested on Ubuntu Server 18.04 and 20.04. Your mileage may vary.
