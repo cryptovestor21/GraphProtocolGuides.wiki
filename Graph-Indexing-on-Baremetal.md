@@ -1,6 +1,6 @@
 * [Decide on your Indexing Architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture)
 
-* Deploy Postgres
+* Deploy and Configure Postgres
 
 * Deploy and configure Graph components
 
