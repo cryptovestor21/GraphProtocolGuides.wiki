@@ -12,11 +12,11 @@ Excluding the Ethereum node, the recommended total compute for the infrastructur
 | RAM     | 32 GB           | 128 GB            | 256/512 GB        |
 | Storage | 300 GB SATA SSD | 2 TB NVME         | 4 TB NVME RAID 10 |
 
-(Table courtesy of @trader-payne at Stakesquid, see Stakesquid's Docker guide [here](https://github.com/StakeSquid/graphprotocol-testnet-docker))
+(Table courtesy of @trader-payne at Stakesquid, see Stakesquid's Graph Protocol on Docker guide [here](https://github.com/StakeSquid/graphprotocol-testnet-docker))
 
 How you choose to cut up the resources is up to you, however the specs for the database are documented below.
 
-## The infrastructure components
+## Infrastructure components
 
 ### Graph nodes (container)
 For the purposes of this guide we will deploy two graph nodes. Graph nodes can be scaled horizontally as needed, two will provide ample capacity for indexing multiple subgraphs.
