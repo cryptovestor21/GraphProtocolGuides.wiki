@@ -74,7 +74,7 @@ For the purposes of this guide, the following reference architecture will be use
 |Component   |Platform   |Spec   |
 |---|---|---|
 |Eth Archive Node (OpenEthereum 3.0.1, trace enabled)   |VM   |32vcpu, 64GBram, 7TB dedicated ZFS RaidZ1   |
-|Postgres13 DB (graph-indexing, graph-agents DBs)   |VM   |32vcpu, 32GBram, Thin-provisioned 2TB shared ZFS RaidZ1   |
+|Postgres13 DB (graph-node, graph-agent DBs)   |VM   |32vcpu, 32GBram, Thin-provisioned 2TB shared ZFS RaidZ1   |
 |graph-test-node-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
 |graph-test-node-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
 |graph-test-agent-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
