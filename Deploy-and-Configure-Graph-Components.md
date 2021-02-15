@@ -14,12 +14,8 @@ First and foremost, it is assumed that you have [decided on your architecture](h
 Additional packages that may need to be installed: 
 
 Rust - `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
-Rust - `sudo apt-get install libssl-dev`
-Rust - `sudo apt-get install pkg-config` 
-
 Git - `sudo apt install git`
-
-Build-essential - `sudo apt install build-essential` (required for compiling graph-node)
+To support Rust compiles - `sudo apt-get install -y clang libpq-dev libssl-dev pkg-config build-essential`
 
 Make a directory graph-node in home:
 `mkdir ~/graph-node`
@@ -29,7 +25,7 @@ Download and compile the tagged release of graph-node using the following comman
 
 `cd ~/ && rm -rf ~/graph-node && git clone https://github.com/graphprotocol/graph-node ~/graph-node && cd ~/graph-node && git checkout v0.21.1 && cargo build --release`
 
-In the above case we are downloading the `v0.21.1` tag. Make sure and check that you are using the right version for the network you are deploying to as per the link in the Acknowledgements section.
+In the above case we are checking out the `v0.21.1` tag. Make sure and check that you are using the right version for the network you are deploying to as per the link in the Acknowledgements section.
 
 #### Configure graph-node startup script
 Run the following to create the graph-node startup script
@@ -61,8 +57,32 @@ $ ./graph-startup.sh
    Compiling lazy_static v1.4.0
      Building [============>            ] 10/650...
 ```
-
-
+Once compilation is complete the graph-node should start and will look something like:
+```
+Feb 15 17:27:04.779 INFO Graph Node version: v0.21.1 (8915fd15c 2021-01-11)
+Feb 15 17:27:04.779 INFO Generating configuration from command line arguments
+Feb 15 17:27:04.809 INFO Starting up
+Feb 15 17:27:04.810 INFO Trying IPFS node at: https://ipfs.testnet.thegraph.com/
+Feb 15 17:27:04.829 INFO Creating transport, capabilities: archive, trace, url: http://graph-test-eth-0:8545, network: mainnet
+Feb 15 17:27:04.961 INFO Connecting to Postgres, weight: 1, conn_pool_size: 10, url: postgresql://postgres:HIDDEN_PASSWORD@graph-test-postgres-0:5432/graph-node, pool: main, shard: primary
+Feb 15 17:27:05.070 INFO Pool successfully connected to Postgres, pool: main, shard: primary, component: Store
+Feb 15 17:27:05.137 INFO Waiting for other graph-node instances to finish migrating, shard: primary, component: Store
+Feb 15 17:27:05.144 INFO Running migrations, shard: primary, component: Store
+Feb 15 17:27:05.160 INFO Successfully connected to IPFS node at: https://ipfs.testnet.thegraph.com/
+Feb 15 17:27:07.861 INFO Migrations finished, shard: primary, component: Store
+Feb 15 17:27:07.884 INFO Connecting to Ethereum..., capabilities: archive, trace, network: mainnet
+Feb 15 17:27:07.900 INFO Connected to Ethereum, capabilities: archive, trace, network_version: 1, network: mainnet
+Feb 15 17:27:07.918 INFO Creating LoadManager in disabled mode, component: LoadManager
+Feb 15 17:27:07.921 INFO Starting block ingestors
+Feb 15 17:27:07.921 INFO Starting block ingestor for network, network_name: mainnet
+Feb 15 17:27:07.934 INFO Starting JSON-RPC admin server at: http://localhost:8020, component: JsonRpcServer
+Feb 15 17:27:07.936 INFO Started all subgraphs, component: SubgraphRegistrar
+Feb 15 17:27:07.937 INFO Starting GraphQL HTTP server at: http://localhost:8000, component: GraphQLServer
+Feb 15 17:27:07.938 INFO Starting index node server at: http://localhost:8030, component: IndexNodeServer
+Feb 15 17:27:07.941 INFO Starting metrics server at: http://localhost:8040, component: MetricsServer
+Feb 15 17:27:07.942 INFO Starting GraphQL WebSocket server at: ws://localhost:8001, component: SubscriptionServer
+Feb 15 17:27:08.027 INFO Downloading latest blocks from Ethereum. This may take a few minutes..., network_name: mainnet, component: BlockIng....
+```
 
 ### graph-node systemd configuration
 
