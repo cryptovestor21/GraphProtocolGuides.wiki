@@ -59,4 +59,5 @@ Connected to graphpostgres-0.localdomain.
 Escape character is '^]'.
 ```
 
+If you get a timeout error, it is likely your database is not open to the rest of your network.
 
