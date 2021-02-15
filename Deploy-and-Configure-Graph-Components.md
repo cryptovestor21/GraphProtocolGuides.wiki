@@ -85,7 +85,9 @@ Feb 15 17:27:08.027 INFO Downloading latest blocks from Ethereum. This may take 
 ```
 
 ### graph-node systemd configuration
+Once confident that your node runs correctly, it is important to configure the node to start automatically and restart itself if a failure occurs. To achieve this we can used systemd to manage the node process.
 
+Run the following command to create your graphindexer unit file
 ```
 sudo tee /etc/systemd/system/graphindexer.service<<EOF
 
@@ -109,7 +111,9 @@ WantedBy=default.target
 EOF
 ```
 
-Reload the systemd daemon to include the new service configuration
+Note how the unitfile called the script you made earlier. Keep in mind that this script contains your Postgres database password for the postgres user.
+
+Reload the systemd daemon to include the new service unitfile
 
 ```
 sudo systemctl daemon-reload
