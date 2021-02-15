@@ -48,7 +48,7 @@ Fastest, most redundant storage within budget. With a single database you will b
 ### Ethereum Node (Virtual Machine)
 In order to support all types of subgraphs an Indexer needs access to an Ethereum Archive node with tracing. Usually this is an OpenEthereum 3.0.1 node. Using the fastest storage, many cpus and a lot of memory, this will take weeks to months to sync from scratch. As of early February 2021, an OE Archive node with tracing takes up 6.23TiB of storage. There are alternative third party options such as Infura, Alchemy, Chainstack and many others, but these services are relatively expensive compared to managing your own node - well over $1000 per month. Please see [this](https://github.com/StakeSquid/graphprotocol-testnet-docker#ethereum-archive-node-specs) guide for details on server spec for the node.
 
-### mOther components - graph-node, indexer-agent, indexer-service
+### Other components - graph-node, indexer-agent, indexer-service
 Basic SSD storage will do here
 
 ## Redundancy and Disaster Recovery
@@ -68,15 +68,16 @@ Example on-site catastrophic failure recovery
 Run two near-identical host servers, compute loads can be migrated between the servers using the Hypervisor. Automated migration and a shared SAN would be ideal to minimise recovery time, but not mandatory.
 
 ## Reference Architecture
-For the purposes of this guide, the following reference architecture will be used for a basic testnet-capable Graph indexing deployment:
+For the purposes of this guide, the following reference architecture will be used for a very capable Graph indexing deployment that can comfortably handle many subgraphs and Ethereum chain growth for the next 6-12months or more:
 
 
 |Component   |Platform   |Spec   |
 |---|---|---|
-|Eth Archive Node (OpenEthereum 3.0.1, trace enabled)   |VM   |32vcpu, 64GBram, 7TB dedicated ZFS RaidZ1   |
-|Postgres13 DB (graph-node, graph-agent DBs)   |VM   |32vcpu, 32GBram, Thin-provisioned 2TB shared ZFS RaidZ1   |
+|graph-test-eth-0 (OpenEthereum 3.0.1, trace enabled)   |VM   |32vcpu, 64GBram, 12TB dedicated ZFS RaidZ1   |
+|graph-test-postgres-0 (graph-node, graph-agent DBs)   |VM   |32vcpu, 32GBram, Thin-provisioned 2TB shared ZFS RaidZ1   |
 |graph-test-node-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
 |graph-test-node-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
+|graph-test-qnode-0   |LXC   |16vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
 |graph-test-agent-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
 |graph-test-service-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
 |graph-test-service-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
