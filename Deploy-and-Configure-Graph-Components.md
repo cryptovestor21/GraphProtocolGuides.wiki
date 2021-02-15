@@ -14,7 +14,9 @@ First and foremost, it is assumed that you have [decided on your architecture](h
 Additional packages that may need to be installed: 
 
 Rust - `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
+
 Git - `sudo apt install git`
+
 Build-essentials - `sudo apt install build-essential` (required for compiling graph-node)
 
 Make a directory graph-node in home:
