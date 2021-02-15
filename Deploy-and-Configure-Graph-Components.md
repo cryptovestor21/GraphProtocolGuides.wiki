@@ -1,24 +1,32 @@
 # Summary
 This guide provides instructions for:
-* Compiling graph-node from source
-* Configuring the startup of graph-node
-
-
-It does not provide instructions for:
-* Setting up an Ethereum archive node - it is assumed you have a suitable Ethereum node available per the guidance [here](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture) 
-* How to configure monitoring
+* Installing all Graph components - graph-node, indexer-agent, graph-cli, indexer-cli, indexer-service
+* Where relevant, configuring a systemd unitfile for each component, so they auto-restart on failure.
 
 ## Acknowledgements and Disclaimer
-The contents of this guide has been pulled together from a variety of sources. It has been tested on Ubuntu Server 18.04 and 20.04. Your mileage may vary.
+The contents of this guide has been pulled together from a variety of sources. It has been tested on Ubuntu Server 18.04 and 20.04. Your mileage may vary. The exact versions of Graph components needed for mainnet/testnet are documented [here](https://github.com/graphprotocol/indexer/blob/main/docs/networks.md#testnet-httpstestnetthegraphcom-rinkeby) - many of the commands include specific versions of the Graph software and you will need to crosscheck and use the latest versions approved for the network you are deploying on. 
 
 ## Prerequisites
-This guide is not intended for absolute beginners. It assumes some knowledge of using a linux terminal. Before you get started you will need to have your Ubuntu server instance up and running. Your server will require an internet connection. This guide assumes that you are logged into the server using a non-root account with SUDO access. Security will not be covered in this guide.
+First and foremost, it is assumed that you have [decided on your architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture) before starting this guide - VMs or containers, storage sizing and redundancy, Eth node choice. At all times, this guide will use the [reference architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture#reference-architecture) for all instructions. This guide is not intended for absolute beginners. It assumes some knowledge of using a linux terminal. Before you get started you will need to have your Ubuntu server instance up and running and up to date. Your server will require an internet connection. This guide assumes that you are logged into the server using a non-root account with SUDO access. Security will not be covered in this guide.
 
-It is assumed that you have a user named `node` with SUDO privileges and your operating system is up to date. You can use the following commands to achieve this.
-```
-adduser node
-usermod -aG sudo node
-sudo apt update && sudo apt upgrade
-sudo apt dist-upgrade && sudo apt autoremove
-```
+# graph-node installation
+
+Additional packages that may need to be installed: 
+
+Rust - `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
+Git - `sudo apt install git`
+Build-essentials - `sudo apt install build-essential` (required for compiling graph-node)
+
+Make a directory graph-node in home:
+`mkdir ~/graph-node`
+
+Download and compile the tagged release of graph-node using the following command:
+
+`cd ~/ && rm -rf ~/graph-node && git clone https://github.com/graphprotocol/graph-node ~/graph-node && cd ~/graph-node && git checkout v0.21.1 && cargo build --release`
+
+In the above case we are downloading the `v0.21.1` tag. Make sure and check that you are using the right version for the network you are deploying to as per the link in the Acknowledgements section.
+
+
+
+
 
