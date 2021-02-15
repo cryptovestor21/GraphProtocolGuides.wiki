@@ -131,3 +131,8 @@ Check that graph-node is running as expected
 sudo systemctl status graphindexer.service
 ```
 
+You can also tail the logs for more details
+
+```
+sudo journalctl --follow -o cat -u graphindexer.service
+```
