@@ -2,7 +2,7 @@
 
 * [Deploy and Configure Postgres](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Deploy-and-Configure-Postgres-for-the-Graph-Database)
 
-* Deploy and configure Graph components
+* [Deploy and Configure Graph Components](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Deploy-and-Configure-Graph-Components)
 
 * [Indexer Infrastructure Testing](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Indexer-Infrastructure-Testing)
    * testnet signup
