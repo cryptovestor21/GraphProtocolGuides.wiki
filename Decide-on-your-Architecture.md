@@ -67,4 +67,17 @@ Example minimum viable backup strategy
 Example on-site catastrophic failure recovery
 Run two near-identical host servers, compute loads can be migrated between the servers using the Hypervisor. Automated migration and a shared SAN would be ideal to minimise recovery time, but not mandatory.
 
+## Reference Architecture
+For the purposes of this guide, the following reference architecture will be used for a basic testnet-capable Graph indexing deployment:
 
+
+|Component   |Platform   |Spec   |
+|---|---|---|
+|Eth Archive Node (OpenEthereum 3.0.1, trace enabled)   |VM   |32vcpu, 64GBram, 7TB dedicated ZFS RaidZ1   |
+|Postgres13 DB (graph-indexing, graph-agents DBs)   |VM   |32vcpu, 32GBram, Thin-provisioned 2TB shared ZFS RaidZ1   |
+|graph-test-node-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
+|graph-test-node-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
+|graph-test-agent-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
+|graph-test-service-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
+|graph-test-service-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
+|graph-test-nginx-0   |LXC   |4vcpu, 4GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
