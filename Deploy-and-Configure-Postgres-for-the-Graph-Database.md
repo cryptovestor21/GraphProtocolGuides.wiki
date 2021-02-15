@@ -45,7 +45,7 @@ If your database will be accessed remotely, you need to update the Postgres conf
 
 Open `/etc/postgresql/13/main/postgresql.conf` in an editor, find `#listen_addresses = 'localhost'` and change it to `listen_addresses = '*'` (or if you have very specific hosts/IPs that will access the database, you can use those instead for additional security)
 
-Open `sudo nano /etc/postgresql/13/main/pg_hba.conf` in an editor and add `host  all  all 0.0.0.0/0 md5` to the top of the file. Again, if you want to restrict scope to specific subnets or IP addresses you can choose to do so here for additional security.
+Open `/etc/postgresql/13/main/pg_hba.conf` in an editor and add `host  all  all 0.0.0.0/0 md5` to the top of the file. Again, if you want to restrict scope to specific subnets or IP addresses you can choose to do so here for additional security.
 
 ## Test database remote access
 From another server, run a quick telnet test to check that the database server is now responding on the postgres port:
