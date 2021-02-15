@@ -47,4 +47,16 @@ Open `/etc/postgresql/13/main/postgresql.conf` in an editor, find `#listen_addre
 
 Open `sudo nano /etc/postgresql/13/main/pg_hba.conf` in an editor and add `host  all  all 0.0.0.0/0 md5` to the top of the file. Again, if you want to restrict scope to specific subnets or IP addresses you can choose to do so here for additional security.
 
+## Test database remote access
+From another server, run a quick telnet test to check that the database server is now responding on the postgres port:
+`telnet <postgresServer> 5432`
+
+If succesfully connected, the output should look something like:
+```
+$ telnet graphpostgres-0 5432
+Trying 192.168.10.12...
+Connected to graphpostgres-0.localdomain.
+Escape character is '^]'.
+```
+
 
