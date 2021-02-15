@@ -10,7 +10,7 @@ Excluding the Ethereum node, the recommended total compute for the infrastructur
 |---------|-----------------|-------------------|-------------------|
 | CPU     | 16 vcore        | 64 vcore          | 128 vcore         |
 | RAM     | 32 GB           | 128 GB            | 256/512 GB        |
-| Storage | 300 GB SATA SSD | 2 TB NVME         | 4 TB NVME RAID 10 |
+| Storage | 300 GB SATA SSD | 2TB (usable) NVME         | 4TB (usable) NVME RAID 10 |
 
 (Table courtesy of @trader-payne at Stakesquid, see Stakesquid's Graph Protocol on Docker guide [here](https://github.com/StakeSquid/graphprotocol-testnet-docker))
 
