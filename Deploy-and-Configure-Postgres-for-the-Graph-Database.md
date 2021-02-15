@@ -11,6 +11,7 @@ The contents of this guide has been pulled together from a variety of sources. I
 ## Prerequisites
 This guide is not intended for absolute beginners. It assumes some knowledge of using a linux terminal. Before you get started you will need to have your Ubuntu server instance up and running. Your server will require an internet connection. This guide assumes that you are logged into the server using a non-root account with SUDO access. Security will not be covered in this guide.
 
+
 # Install Postgres
 Firstly, add the Postgres repo to package sources
 
