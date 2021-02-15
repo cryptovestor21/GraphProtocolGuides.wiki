@@ -28,7 +28,37 @@ Download and compile the tagged release of graph-node using the following comman
 
 In the above case we are downloading the `v0.21.1` tag. Make sure and check that you are using the right version for the network you are deploying to as per the link in the Acknowledgements section.
 
+## graph-node systemd configuration
 
+```
+sudo tee /etc/systemd/system/graphindexer.service<<EOF
+
+[Unit]
+Description=Graph Indexer Node
+After=network.target 
+Wants=network.target
+
+[Service]
+Type=simple
+User=node
+Group=node
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=graphnode
+Restart=always
+RestartSec=5
+WorkingDirectory=/home/node/
+ExecStart= cargo run -p graph-node --release -- \
+        --node-id graph-test-node-0 \
+        --postgres-url postgresql://postgres:changeme@graph-test-postgres-0:5432/graph-node \
+        --ethereum-rpc mainnet:http://graph-test-eth-0:8545 \
+        --ipfs https://ipfs.testnet.thegraph.com
+
+
+[Install]
+WantedBy=default.target
+EOF
+```
 
 
 
