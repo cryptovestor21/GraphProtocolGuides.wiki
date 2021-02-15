@@ -60,5 +60,21 @@ WantedBy=default.target
 EOF
 ```
 
+Reload the systemd daemon to include the new service configuration
 
+```
+sudo systemctl daemon-reload
+```
+
+Start the graph-node service
+
+```
+sudo systemctl start graphindexer.service
+```
+
+Check that graph-node is running as expected
+
+```
+sudo systemctl status graphindexer.service
+```
 
