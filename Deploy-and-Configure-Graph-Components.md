@@ -147,6 +147,8 @@ Follow the [graph-node](https://github.com/cryptovestor21/GraphProtocolGuides/wi
 Run the following to create the query-node startup script
 
 ```
+tee ~/graph-startup.sh<<EOF
+
 #!/bin/bash
 source $HOME/.cargo/env
 cd $HOME/graph-node
