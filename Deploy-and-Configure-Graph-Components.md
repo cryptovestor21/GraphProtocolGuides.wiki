@@ -137,3 +137,39 @@ You can also tail the logs for more details
 ```
 sudo journalctl --follow -o cat -u graphindexer.service
 ```
+
+## query-node installation
+
+Follow the [graph-node](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Deploy-and-Configure-Graph-Components#graph-node-installation) installation steps. Stop just before you hit the `Congifure graph-node startup script` section.
+
+### Configure query-node startup script
+
+Run the following to create the query-node startup script
+
+```
+#!/bin/bash
+source $HOME/.cargo/env
+cd $HOME/graph-node
+
+export GRAPH_LOG_QUERY_TIMING="gql"
+export DISABLE_BLOCK_INGESTOR="true"
+
+cargo run -p graph-node  --release -- --debug \
+        --node-id query0 \
+        --postgres-url postgresql://postgres:changeme@graph-test-postgres-0:5432/graph-node \
+        --ethereum-rpc mainnet:http://graph-test-eth-0:8545 \
+        --ipfs https://ipfs.testnet.thegraph.com
+
+EOF
+```
+
+Note the application of two environment variables `GRAPH_LOG_QUERY_TIMING` and `DISABLE_BLOCK_INGESTOR` these are the variables that configure the graph node to act as a query node. Adding graph log query timing allows the extraction of graphql performance data on subgraph queries. Disabling the block ingestor means this node will not be able to index subgraphs. Its only role will be to collect query performance data and serve queries to the end user.
+
+Make the script executable by running `chmod +x graph-startup.sh`
+
+As per your experience deploying a standard graph node, you can manually execute the script ./graph-startup.sh and should see the initial compilation process kick off (this will take some time)
+
+Once complialtion is complete the node should start running, looking something like:
+
+
+        
