@@ -10,12 +10,14 @@ The contents of this guide has been pulled together from a variety of sources. I
 First and foremost, it is assumed that you have [decided on your architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture) before starting this guide - VMs or containers, storage sizing and redundancy, Eth node choice. At all times, this guide will use the [reference architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture#reference-architecture) for all instructions. This guide is not intended for absolute beginners. It assumes some knowledge of using a linux terminal. Before you get started you will need to have your Ubuntu server instance up and running and up to date. Your server will require an internet connection. This guide assumes that you are logged into the server using a non-root account with SUDO access. Security will not be covered in this guide.
 
 ##Testnet prerequisites
-If you are deploying to testnet you will need testnet GRT in order to register your Indexing operation on-chain. Check the discord for info on how to register and receive
+You will need two Ethereum addresses in order to run your Indexer. One 
+If you are deploying to testnet you will need testnet GRT in order to register your Indexing operation on-chain. Check the discord for info on how to register and receive testnet GRT.
 
-## indexer-agent installation
-Per the reference architecture, one indexer-agent should be deployed.
+## Software prerequisites
 
 Additional packages that need to be installed: 
+
+**Important:** Due to the inclusion of a Rust build process in the NPM install for many graph components, it is necessary to complete the install process logged in as root. Using `sudo` is not sufficient. Once the indexer software is installed, you are free to run it with any user account you like. If somebody knows how to overcome this need to use a root account and has tested their solution, please submit a PR.
 
 Latest version of node and npm:
 ```
@@ -30,46 +32,48 @@ Git - `sudo apt install git`
 To support Rust compiles - `sudo apt-get install -y clang libpq-dev libssl-dev pkg-config build-essential`
 
 #### Install indexer-agent
+Per the reference architecture, one indexer-agent should be deployed. Reminder: this must be completed signed into the root account, not using `sudo`
 
-With all prereqs installed you should be able to installed the agent:
 ```
-npm install @graphprotocol/indexer-agent@0.10.0
+npm install -g @graphprotocol/indexer-agent@0.10.0
 ```
 
-We are not installing these packages globally (it causes issues with rust compiles) so you will need to add the path to the agent bin to your scripts or to your bash profile. In our case we will add it to our scripts.
+Now that you have installed the agent, you can check that it is working by logging out of the root account and into another user account and running:
+```
+graph-indexer-agent --version
+```
+And if it's working you should get a version response.
 
-We will create a startup script for the indexer agent:
+#### Configure the indexer-agent
+Now we will create a startup script for the indexer agent:
 
 ```
 tee ~/graph-indexer-agent-startup.sh<<EOF
 
 #!/bin/bash
-source $HOME/node_modules/@graphprotocol/indexer-agent/bin
-
-
 export INDEXER_AGENT_NETWORK_SUBGRAPH_ENDPOINT="https://gateway.network.thegraph.com/network"
 
-graph-indexer-agent start \
-    --network-subgraph-endpoint https://gateway.network.thegraph.com/network \
-    --graph-node-query-endpoint http://192.168.1.29:8000/ \
-    --graph-node-admin-endpoint http://192.168.1.25:8020/ \
-    --graph-node-status-endpoint http://192.168.1.25:8030/graphql \
-    --metrics-port 7300 \
-    --inject-dai true \
-    --index-node-ids gnode0,gnode1 \
-    --public-indexer-url http://graph.0xcryptovestor.com:7600/ \
-    --indexer-management-port 18000 \
-    --indexer-geo-coordinates '52.606052' '-2.011507' \
-    --postgres-host 192.168.1.223 \
-    --postgres-port 5432 \
-    --postgres-username postgres \
-    --postgres-password tAug74htsuper87b \
-    --postgres-database graph-agent-0 \
-    --ethereum-network mainnet \
-    --ethereum https://mainnet.infura.io/v3/8cd6281eba7d4b3e87fb6f9e7224f231 \
-    --mnemonic 'correct horse battery staple...' \
-    --indexer-address 0xC430be492ddEb6e761dbBd0E08baFe99F5064d90 \
-    --no-restake-rewards \
+graph-indexer-agent start \\
+    --network-subgraph-endpoint https://gateway.network.thegraph.com/network \\
+    --graph-node-query-endpoint http://192.168.1.29:8000/ \\
+    --graph-node-admin-endpoint http://192.168.1.25:8020/ \\
+    --graph-node-status-endpoint http://192.168.1.25:8030/graphql \\
+    --metrics-port 7300 \\
+    --inject-dai true \\
+    --index-node-ids gnode0,gnode1 \\
+    --public-indexer-url http://graph.0xcryptovestor.com:7600/ \\
+    --indexer-management-port 18000 \\
+    --indexer-geo-coordinates '52.606052' '-2.011507' \\
+    --postgres-host 192.168.1.223 \\
+    --postgres-port 5432 \\
+    --postgres-username postgres \\
+    --postgres-password tAug74htsuper87b \\
+    --postgres-database graph-agent-0 \\
+    --ethereum-network mainnet \\
+    --ethereum https://mainnet.infura.io/v3/8cd6281eba7d4b3e87fb6f9e7224f231 \\
+    --mnemonic 'correct horse battery staple...' \\
+    --indexer-address 0xC430be492ddEb6e761dbBd0E08baFe99F5064d90 \\
+    --no-restake-rewards \\
     --allocation-claim-threshold 50
 
 EOF
