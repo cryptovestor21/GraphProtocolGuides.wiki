@@ -2,7 +2,7 @@
 
 * [Deploy and Configure Postgres](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Deploy-and-Configure-Postgres-for-the-Graph-Database)
 
-* [Deploy and Configure graph-node Components](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Deploy-and-Configure-Graph-Components)
+* [Deploy and Configure graph-node Components](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Deploy-and-Configure-graph-node-Components)
 
 * [Deploy and Configure Graph indexer Components](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Deploy-and-Configure-Graph-indexer-Components)
 
