@@ -156,10 +156,10 @@ cd $HOME/graph-node
 export GRAPH_LOG_QUERY_TIMING="gql"
 export DISABLE_BLOCK_INGESTOR="true"
 
-cargo run -p graph-node  --release -- --debug \
-        --node-id query0 \
-        --postgres-url postgresql://postgres:changeme@graph-test-postgres-0:5432/graph-node \
-        --ethereum-rpc mainnet:http://graph-test-eth-0:8545 \
+cargo run -p graph-node  --release -- --debug \\
+        --node-id query0 \\
+        --postgres-url postgresql://postgres:changeme@graph-test-postgres-0:5432/graph-node \\
+        --ethereum-rpc mainnet:http://graph-test-eth-0:8545 \\
         --ipfs https://ipfs.testnet.thegraph.com
 
 EOF
