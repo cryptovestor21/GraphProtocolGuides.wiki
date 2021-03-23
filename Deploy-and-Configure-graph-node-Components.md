@@ -140,6 +140,12 @@ You can also tail the logs for more details
 sudo journalctl --follow -o cat -u graphindexer.service
 ```
 
+When you are satisfied that the node is running correctly, you can enable it for automatic restart on fail/system restart:
+
+```
+sudo systemctl enable graphindexer.service
+```
+
 ## query-node installation
 
 Follow the [graph-node](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Deploy-and-Configure-Graph-Components#graph-node-installation) installation steps. Stop just before you hit the `Congifure graph-node startup script` section.
