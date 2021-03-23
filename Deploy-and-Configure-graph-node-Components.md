@@ -171,7 +171,36 @@ Make the script executable by running `chmod +x graph-startup.sh`
 
 As per your experience deploying a standard graph node, you can manually execute the script ./graph-startup.sh and should see the initial compilation process kick off (this will take some time)
 
-Once complialtion is complete the node should start running, looking something like:
+Once compilation is complete the node should start running, looking something like:
 
+```
+Mar 23 16:36:21.014 INFO Graph Node version: v0.21.1 (8915fd15c 2021-01-11)
+Mar 23 16:36:21.017 INFO Generating configuration from command line arguments
+Mar 23 16:36:21.165 INFO Starting up
+Mar 23 16:36:21.165 INFO Trying IPFS node at: https://ipfs.testnet.thegraph.com/
+Mar 23 16:36:21.206 INFO Creating transport, capabilities: archive, trace, url: http://graph-test-eth-0:8545, network: mainnet
+Mar 23 16:36:21.273 DEBG Cleaning up large notifications after about 300s, channel: store_events, component: NotificationListener
+Mar 23 16:36:21.384 INFO Connecting to Postgres, weight: 1, conn_pool_size: 10, url: postgresql://postgres:HIDDEN_PASSWORD@graph-test-postgres-0:5432/graph-node, pool: main, shard: primary
+Mar 23 16:36:21.690 INFO Successfully connected to IPFS node at: https://ipfs.testnet.thegraph.com/
+Mar 23 16:36:21.808 INFO Pool successfully connected to Postgres, pool: main, shard: primary, component: Store
+Mar 23 16:36:21.845 INFO Waiting for other graph-node instances to finish migrating, shard: primary, component: Store
+Mar 23 16:36:21.851 INFO Running migrations, shard: primary, component: Store
+Mar 23 16:36:21.917 INFO Migrations finished, shard: primary, component: Store
+Mar 23 16:36:21.918 DEBG Using postgres host order [Main], shard: primary, component: Store
+Mar 23 16:36:21.918 DEBG Cleaning up large notifications after about 300s, channel: chain_head_updates, component: ChainHeadUpdateListener > NotificationListener
+Mar 23 16:36:21.936 INFO Connecting to Ethereum..., capabilities: archive, trace, network: mainnet
+Mar 23 16:36:21.946 INFO Connected to Ethereum, capabilities: archive, trace, network_version: 1, network: mainnet
+Mar 23 16:36:21.989 INFO Creating LoadManager in disabled mode, component: LoadManager
+Mar 23 16:36:22.014 INFO Starting JSON-RPC admin server at: http://localhost:8020, component: JsonRpcServer
+Mar 23 16:36:22.018 INFO Started all subgraphs, component: SubgraphRegistrar
+Mar 23 16:36:22.021 INFO Starting GraphQL HTTP server at: http://localhost:8000, component: GraphQLServer
+Mar 23 16:36:22.022 INFO Starting index node server at: http://localhost:8030, component: IndexNodeServer
+Mar 23 16:36:22.023 INFO Starting metrics server at: http://localhost:8040, component: MetricsServer
+Mar 23 16:36:22.023 INFO Starting GraphQL WebSocket server at: ws://localhost:8001, component: SubscriptionServer
+```
+
+You can now use the [graph-node systemd configuration](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Deploy-and-Configure-graph-node-Components/_edit#graph-node-systemd-configuration) to automate restarting of the query node.
+
+You have successfully built two graph-nodes and one query node.
 
         
