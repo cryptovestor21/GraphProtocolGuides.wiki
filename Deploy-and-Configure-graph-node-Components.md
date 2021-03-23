@@ -38,10 +38,10 @@ tee ~/graph-startup.sh<<EOF
 source $HOME/.cargo/env
 cd $HOME/graph-node
 
-cargo run -p graph-node --release -- \
-        --node-id graph-test-node-0 \
-        --postgres-url postgresql://postgres:changeme@graph-test-postgres-0:5432/graph-node \
-        --ethereum-rpc mainnet:http://graph-test-eth-0:8545 \
+cargo run -p graph-node --release -- \\
+        --node-id graph-test-node-0 \\
+        --postgres-url postgresql://postgres:changeme@graph-test-postgres-0:5432/graph-node \\
+        --ethereum-rpc mainnet:http://graph-test-eth-0:8545 \\
         --ipfs https://ipfs.testnet.thegraph.com
 
 EOF
