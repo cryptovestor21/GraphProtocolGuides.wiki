@@ -9,8 +9,13 @@ The contents of this guide has been pulled together from a variety of sources. I
 ## Prerequisites
 First and foremost, it is assumed that you have [decided on your architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture) before starting this guide - VMs or containers, storage sizing and redundancy, Eth node choice. At all times, this guide will use the [reference architecture](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Decide-on-your-Architecture#reference-architecture) for all instructions. This guide is not intended for absolute beginners. It assumes some knowledge of using a linux terminal. Before you get started you will need to have your Ubuntu server instance up and running and up to date. Your server will require an internet connection. This guide assumes that you are logged into the server using a non-root account with SUDO access. Security will not be covered in this guide.
 
+Note: If like you are using Linux containers and being economical with the resources you assign to them, you need to be sure that you supply them with enough memory and compute power to install packages, or you will see strange, un-diagnosable behavior from npm. 4 vcpu and 2GB of memory should be sufficient in most cases.
+
+Specific versions of graph software will be used in this guide, but you should always install the latest builds for the network you are deploying to (mainnet or testnet). You can find the approved versions [here](https://github.com/graphprotocol/indexer/blob/main/docs/networks.md)
+
 ##Testnet prerequisites
-You will need two Ethereum addresses in order to run your Indexer. One 
+You will need two Ethereum addresses in order to run your Indexer. One Indexer address and one Operator address. Indexer = your main address with all privileges. Operator = the address used by the indexer, only has specific privileges to run the indexer software.
+
 If you are deploying to testnet you will need testnet GRT in order to register your Indexing operation on-chain. Check the discord for info on how to register and receive testnet GRT.
 
 ## Software prerequisites
@@ -35,7 +40,7 @@ To support Rust compiles - `sudo apt-get install -y clang libpq-dev libssl-dev p
 Per the reference architecture, one indexer-agent should be deployed. Reminder: this must be completed signed into the root account, not using `sudo`
 
 ```
-npm install -g @graphprotocol/indexer-agent@0.10.0
+npm install -g @graphprotocol/indexer-agent@0.12.0
 ```
 
 Now that you have installed the agent, you can check that it is working by logging out of the root account and into another user account and running:
@@ -61,8 +66,8 @@ export INDEXER_AGENT_NETWORK_SUBGRAPH_ENDPOINT="https://gateway.network.thegraph
 
 graph-indexer-agent start \\
     --network-subgraph-endpoint https://gateway.testnet.thegraph.com/network \\
-    --graph-node-query-endpoint graph-test-qnode-0:8000/ \\
-    --graph-node-admin-endpoint graph-test-node-0:8020/ \\
+    --graph-node-query-endpoint http://graph-test-qnode-0:8000/ \\
+    --graph-node-admin-endpoint http://graph-test-node-0:8020/ \\
     --graph-node-status-endpoint graph-test-node-0:8030/graphql \\
     --metrics-port 7300 \\
     --inject-dai true \\
@@ -76,7 +81,7 @@ graph-indexer-agent start \\
     --postgres-password yourpassword123 \\
     --postgres-database graph-agent-0 \\
     --ethereum-network mainnet \\
-    --ethereum https://rinkebyethnode \\
+    --ethereum https://graph-test-eth-0:8545 \\
     --mnemonic 'correct horse battery staple...' \\
     --indexer-address 0x... \\
     --no-restake-rewards \\
@@ -112,8 +117,72 @@ WantedBy=default.target
 EOF
 ```
 
+Now install the new service using `sudo systemctl daemon-reload`
+
+At this point it is a good idea to manually run your `graph-indexer-agent-startup.sh` and check that it runs correctly. Keep in mind that in order to do this your main Indexer address (not Operator address) will need to have Rinkeby eth in order to register on-chain. You can follow the official guide to registering on-chain [https://github.com/graphprotocol/indexer/blob/main/docs/networks.md#testnet-httpstestnetthegraphcom-rinkeby](here)
+
+Once you are confident it works correctly, you can enable the service for auto-restart using `sudo systemctl enable graph-indexer-agent.service`
+
 #### Install indexer-service
 
 Install the additional packages described earlier, just as you did for indexer-agent. Remember to install them as root per the above notes, at which point you can then move to a dedicated user for the indexer-service.
 
+Now you can install the service (again, do this as root)
 
+```
+npm install -g @graphprotocol/indexer-service@0.12.0
+```
+
+#### Configure the indexer-service
+Now we will create a startup script for the indexer service:
+
+```
+tee ~/graph-indexer-service-startup.sh<<EOF
+
+graph-indexer-service start \\
+    --network-subgraph-endpoint https://gateway.testnet.thegraph.com/network \\
+    --port 7600 \\
+    --graph-node-query-endpoint http://graph-test-qnode-0:8000/ \\
+    --graph-node-status-endpoint http://graph-test-node-0:8030/graphql \\
+    --ethereum-network rinkeby\\
+    --ethereum http://graph-test-eth-0:8545/ \\
+    --mnemonic 'impose spin trophy spread sing pyramid adult solution ask theory strong army' \\
+    --indexer-address 0x70E77e6b48D8241fAc901Fbd60F43612f77D8088 \\
+    --postgres-host graph-test-postgres-0 \\
+    --postgres-port 5432 \\
+    --postgres-username postgres \\
+    --postgres-password super87b \\
+    --postgres-database graph-agent \\
+    --wallet-worker-threads 4 \\
+    --wallet-skip-evm-validation true
+
+EOF
+```
+
+Make your startup script executable `chmod +x graph-indexer-service-startup.sh`
+
+Create a service unit file for the agent, so it can auto start on reboot and process failures. Note, in the example below the user `user` is used; you can choose to run the agent under your own choice of username.
+
+```
+sudo tee /etc/systemd/system/graph-indexer-service.service<<EOF
+
+[Unit]
+Description=Graph Indexer Service
+After=network.target
+Wants=network.target
+[Service]
+User=user
+Group=user
+WorkingDirectory=/home/user/
+StandardOutput=journal
+StandardError=journal
+Type=simple
+Restart=always
+RestartSec=5
+ExecStart= /home/user/graph-indexer-service-startup.sh
+
+[Install]
+WantedBy=default.target
+
+EOF
+```
