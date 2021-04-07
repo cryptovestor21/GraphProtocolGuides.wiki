@@ -17,7 +17,7 @@ If you are deploying to testnet you will need testnet GRT in order to register y
 
 Additional packages that need to be installed: 
 
-**Important:** Due to the inclusion of a Rust build process in the NPM install for many graph components, it is necessary to complete the install process logged in as root. Using `sudo` is not sufficient. Once the indexer software is installed, you are free to run it with any user account you like. If somebody knows how to overcome this need to use a root account and has tested their solution, please submit a PR.
+**Important:** Due to the inclusion of a Rust build process in the NPM install for many graph indexer components, it is necessary to complete the install process logged in as root. Using `sudo` is not sufficient. Once the indexer software is installed, you are free to run it with any user account you like. If somebody knows how to overcome this need to use a root account and has tested their solution, please submit a PR.
 
 Latest version of node and npm:
 ```
@@ -83,7 +83,7 @@ graph-indexer-agent start \\
     --allocation-claim-threshold 50
 
 EOF
-
+```
 Make your startup script executable `chmod +x graph-indexer-agent-startup.sh`
 
 Create a service unit file for the agent, so it can auto start on reboot and process failures. Note, in the example below the user `user` is used; you can choose to run the agent under your own choice of username.
@@ -110,7 +110,10 @@ ExecStart= /home/user/graph-indexer-agent-startup.sh
 WantedBy=default.target
 
 EOF
+```
 
+#### Install indexer-service
 
+Install the additional packages described earlier, just as you did for indexer-agent. Remember to install them as root per the above notes, at which point you can then move to a dedicated user for the indexer-service.
 
 
