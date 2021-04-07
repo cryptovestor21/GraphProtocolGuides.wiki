@@ -29,7 +29,6 @@ sudo nano /etc/nginx/conf.d/graph-load-balancer.conf
 In the *graph-load-balancer.conf* you’ll need to define the following two segments, *upstream* and *server*, see the example below.
 
 ```
-```
 # Define which servers to include in the load balancing scheme. 
 # It's best to use the servers' private IPs for better performance and security.
 
