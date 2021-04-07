@@ -76,7 +76,7 @@ graph-indexer-agent start \\
     --postgres-password yourpassword123 \\
     --postgres-database graph-agent-0 \\
     --ethereum-network mainnet \\
-    --ethereum https://mainnet.infura.io/v3/8cd6281eba7d4b3e87fb6f9e7224f231 \\
+    --ethereum https://rinkebyethnode \\
     --mnemonic 'correct horse battery staple...' \\
     --indexer-address 0x... \\
     --no-restake-rewards \\
