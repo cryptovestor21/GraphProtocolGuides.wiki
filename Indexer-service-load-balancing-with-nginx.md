@@ -71,3 +71,5 @@ On a default nginx install on ubuntu 20.04, the http directive is already includ
 METRICS
 
 If you are actively monitoring your infrastructure, do not forget that by adding more service nodes you need to instrument their metric endpoints individually i.e. scrape their metric endpoints into Prometheus (so thats coming from port 7300 on each service node)
+
+Testing that your loadbalancer configuration setup is working is easiest by monitoring the prometheus metrics for the service on 7300 to see if messages are incoming from the gateway.
