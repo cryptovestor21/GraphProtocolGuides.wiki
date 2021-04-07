@@ -119,7 +119,7 @@ EOF
 
 Now install the new service using `sudo systemctl daemon-reload`
 
-At this point it is a good idea to manually run your `graph-indexer-agent-startup.sh` and check that it runs correctly. Keep in mind that in order to do this your main Indexer address (not Operator address) will need to have Rinkeby eth in order to register on-chain. You can follow the official guide to registering on-chain [https://github.com/graphprotocol/indexer/blob/main/docs/networks.md#testnet-httpstestnetthegraphcom-rinkeby](here)
+At this point it is a good idea to manually run your `graph-indexer-agent-startup.sh` and check that it runs correctly. Keep in mind that in order to do this your testnet addresses will need to have Rinkeby eth in order to perform on-chain actions such as registering as an indexer and setting operators. You can follow the official guide to registering on-chain [https://github.com/graphprotocol/indexer/blob/main/docs/networks.md#testnet-httpstestnetthegraphcom-rinkeby](here)
 
 Once you are confident it works correctly, you can enable the service for auto-restart using `sudo systemctl enable graph-indexer-agent.service`
 
