@@ -6,6 +6,8 @@
 
 * [Deploy and Configure Graph indexer Components](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Deploy-and-Configure-Graph-indexer-Components)
 
+* [Indexer Service load balancing with nginx](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Indexer-service-load-balancing-with-nginx)
+
 * [Indexer Infrastructure Testing](https://github.com/cryptovestor21/GraphProtocolGuides/wiki/Indexer-Infrastructure-Testing)
    * testnet signup
    * setting operators, funding operator account
