@@ -55,17 +55,17 @@ Basic SSD storage will do here
 Disk layer redundancy can be very expensive for the database and Ethereum node, because both require very fast storage in large quantities. Indexers will often sacrifice disk redundancy for total storage capacity and IOPS/throughput simply because of the huge performance and capacity requirements of an Ethereum Archive node with tracing. My recommendation would be to find a happy medium between ultimate disk redundancy and a battle-tested backup schedule that covers both the vm,container and applications layers - how you choose to add redundancy and disaster recovery features **will** have a significant impact on your business bottom line and the speed at which you can recover from a disaster.
 
 Example minimum viable disk redundancy strategy
-* Database, graph nodes, indexer agent, indexer service - 4x 2TB Gen4 nvme in a ZFS pool, RAID-Z1 (can withstand one disk failure out of the four in the pool)
-* Ethereum node - 8x 2TB Gen4 nvme in a ZFS pool, RAID0 (no disk-level redundancy, maximum performance - ideally this should be RAID-Z2 minimum (can withstand two disk failures out of the eight, if budget can stretch to it.)
+* Database, graph nodes, indexer agent, indexer service - 4x 2TB Gen3 nvme in a ZFS pool, RAID-Z2 (can withstand one disk failure out of the four in the pool, you could use Raid-Z1 but you are significantly increasing the risk that you have a failure during resilvering if you choose that configuration - it is not recommend for production use)
+* Ethereum node - 8x 2TB Gen3 nvme in a ZFS pool, RAID0 (no disk-level redundancy, maximum performance - ideally this should be RAID-Z2 minimum (can withstand two disk failures out of the eight, if budget can stretch to it, but some choose to run the node without redundancy simply due to the sheer on-disk size of the database, and instead have a backup node in case of failure)
 
-Note: Above is **minimum viable strategy.** The ideal local disk redundancy strategy would be full mirrors, so a full disk set failure can be tolerated. However this is prohibitively expensive for the high performance storage needed for alot of the Graph infrastructure. There are many other potential configurations, this is just one example.
+Note: Above is **minimum viable strategy.** The ideal local disk redundancy strategy would be full mirrors on Gen4 nvme, so a full disk set failure can be tolerated. However this is prohibitively expensive for the high performance storage needed for a lot of the Graph infrastructure. There are many other potential configurations, this is just one example.
 
 Example minimum viable backup strategy
-* Database, graph nodes, indexer agent, indexer service - Daily PGDump, Daily ZFS snapshots, weekly full (live) backups to a spinner (3 backups retained per vm/container), replicated to NAS - ideally, live backups should be daily if NAS capacity is available
+* Database, graph nodes, indexer agent, indexer service - Daily PGDump, Daily ZFS snapshots, weekly full (live) backups to a spinner (3 weeks of backups retained per vm/container), replicated to NAS - ideally, live backups should be daily if NAS capacity is available
 * Ethereum node - Eth chain database rsync'd to NAS daily - future plans to do rsync via the rsync daemon (constantly syncing)
 
-Example on-site catastrophic failure recovery
-Run two near-identical host servers, compute loads can be migrated between the servers using the Hypervisor. Automated migration and a shared SAN would be ideal to minimise recovery time, but not mandatory.
+Example single-site catastrophic failure recovery
+Run two near-identical host servers, compute loads can be migrated between the servers using the Hypervisor. Automated migration and a shared SAN would be ideal to minimise recovery time, but not mandatory. Ideally (if your budget can stretch to it) a cluster of three servers running as a high availability cluster is the most resilient single-site configuration you can run as this allows highly reliable automated migration of applications between nodes in the cluster. This is achievable via various hypervisors including ESXi, Proxmox and XCP-NG.
 
 ## Reference Architecture
 For the purposes of this guide, the following reference architecture will be used for a very capable Graph indexing deployment that can comfortably handle many subgraphs and Ethereum chain growth for the next 6-12months or more:
@@ -78,7 +78,8 @@ For the purposes of this guide, the following reference architecture will be use
 |graph-test-node-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
 |graph-test-node-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
 |graph-test-qnode-0   |LXC   |16vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
-|graph-test-agent-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
-|graph-test-service-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
-|graph-test-service-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
-|graph-test-nginx-0   |LXC   |4vcpu, 4GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
+|graph-test-agent-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 8GB shared ZFS RaidZ1   |
+|graph-test-service-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 4GB shared ZFS RaidZ1   |
+|graph-test-service-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 4GB shared ZFS RaidZ1   |
+|graph-test-nginx-0   |LXC   |4vcpu, 4GBram, Thin-provisioned 4GB shared ZFS RaidZ1   |
+|graph-test-client-0   |LXC   |2vcpu, 1GBram, Thin-provisioned 4GB shared ZFS RaidZ1   |
