@@ -13,7 +13,7 @@ Note: If like you are using Linux containers and being economical with the resou
 
 Specific versions of graph software will be used in this guide, but you should always install the latest builds for the network you are deploying to (mainnet or testnet). You can find the approved versions [here](https://github.com/graphprotocol/indexer/blob/main/docs/networks.md)
 
-##Testnet prerequisites
+## Testnet prerequisites
 You will need two Ethereum addresses in order to run your Indexer. One Indexer address and one Operator address. Indexer = your main address with all privileges. Operator = the address used by the indexer, only has specific privileges to run the indexer software.
 
 If you are deploying to testnet you will need testnet GRT in order to register your Indexing operation on-chain. Check the discord for info on how to register and receive testnet GRT.
