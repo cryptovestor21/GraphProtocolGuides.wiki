@@ -1,3 +1,20 @@
+## Reference Architecture
+For the purposes of this guide, the following reference architecture will be used for a very capable Graph indexing deployment that can comfortably handle many subgraphs and Ethereum chain growth for the next 6-12months or more:
+
+
+|Component   |Platform   |Spec   |
+|---|---|---|
+|graph-test-eth-0 (OpenEthereum 3.0.1, trace enabled)   |VM   |32vcpu, 64GBram, 12TB dedicated ZFS RaidZ2   |
+|graph-test-postgres-0 (graph-node, graph-agent DBs)   |VM   |32vcpu, 32GBram, Thin-provisioned 2TB shared ZFS RaidZ2   |
+|graph-test-node-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ2   |
+|graph-test-node-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ2   |
+|graph-test-qnode-0   |LXC   |16vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ2   |
+|graph-test-agent-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 8GB shared ZFS RaidZ2   |
+|graph-test-service-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
+|graph-test-service-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
+|graph-test-nginx-0   |LXC   |4vcpu, 4GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
+|graph-test-client-0   |LXC   |2vcpu, 1GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
+
 ## Physical servers? Hypervisors?
 For a baremetal Graph Indexing operation you will want to try and separate your most resource-intensive loads either with separate physical servers or high performance servers using a hypervisor. A reasonable strategy is to use a KVM-based hypervisor which allows an admin to run certain loads as isolated virtual machines (KVM) and other, more basic loads as Linux containers (LXC/LXD). There are pros and cons to both options, however for your more intensive loads - your Ethereum node and your Postgres Database, it is strongly recommended to use physical servers if it fits your budget, but otherwise you definitely want to use virtual machines over Linux containers for these components. Physical servers/virtual machines have a number of benefits over containers including genuine resource isolation, direct mapping to physical CPUs and access to advanced CPU features that, due to the nature of Linux containers, cannot be used by an LXC. On the other hand, containers can share spare resources so are exceptionally efficient, highly scalable and easy to automate with very small footprints, so can be useful for components that need to scale horizontally, such as your graph nodes and indexer services. Depending on your own infrastucture and the performance of individual components, you may find that specific components required migration from container to VM if they become particularly resource-intensive e.g. when you have very high query load you might need to move your query nodes to a virtual machine.
 
@@ -67,19 +84,3 @@ Example minimum viable backup strategy
 Example single-site catastrophic failure recovery
 Run two near-identical host servers, compute loads can be migrated between the servers using the Hypervisor. Automated migration and a shared SAN would be ideal to minimise recovery time, but not mandatory. Ideally (if your budget can stretch to it) a cluster of three servers running as a high availability cluster is the most resilient single-site configuration you can run as this allows highly reliable automated migration of applications between nodes in the cluster. This is achievable via various hypervisors including ESXi, Proxmox and XCP-NG.
 
-## Reference Architecture
-For the purposes of this guide, the following reference architecture will be used for a very capable Graph indexing deployment that can comfortably handle many subgraphs and Ethereum chain growth for the next 6-12months or more:
-
-
-|Component   |Platform   |Spec   |
-|---|---|---|
-|graph-test-eth-0 (OpenEthereum 3.0.1, trace enabled)   |VM   |32vcpu, 64GBram, 12TB dedicated ZFS RaidZ2   |
-|graph-test-postgres-0 (graph-node, graph-agent DBs)   |VM   |32vcpu, 32GBram, Thin-provisioned 2TB shared ZFS RaidZ2   |
-|graph-test-node-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ2   |
-|graph-test-node-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ2   |
-|graph-test-qnode-0   |LXC   |16vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ2   |
-|graph-test-agent-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 8GB shared ZFS RaidZ2   |
-|graph-test-service-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
-|graph-test-service-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
-|graph-test-nginx-0   |LXC   |4vcpu, 4GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
-|graph-test-client-0   |LXC   |2vcpu, 1GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
