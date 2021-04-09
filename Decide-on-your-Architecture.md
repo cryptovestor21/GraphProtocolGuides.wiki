@@ -16,6 +16,9 @@ For the purposes of this guide, the following reference architecture will be use
 |graph-test-client-0   |LXC   |2vcpu, 1GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
 
 ## Physical servers? Hypervisors?
+
+It is entirely possible to deploy most of a Graph infrastructure in a baremetal fashion to one very large server, however if you do intend to do that, it is recommended to deploy using Docker in order to make the job of scaling easier in the future. You can follow [this](https://github.com/StakeSquid/graphprotocol-mainnet-docker) for deploying using Docker, if that's the route you want to go. If you want to use a hypervisor, or just deploy everything to one server (again, not recommended) then read on.
+
 For a baremetal Graph Indexing operation you will want to try and separate your most resource-intensive loads either with separate physical servers or high performance servers using a hypervisor. A reasonable strategy is to use a KVM-based hypervisor which allows an admin to run certain loads as isolated virtual machines (KVM) and other, more basic loads as Linux containers (LXC/LXD). There are pros and cons to both options, however for your more intensive loads - your Ethereum node and your Postgres Database, it is strongly recommended to use physical servers if it fits your budget, but otherwise you definitely want to use virtual machines over Linux containers for these components. Physical servers/virtual machines have a number of benefits over containers including genuine resource isolation, direct mapping to physical CPUs and access to advanced CPU features that, due to the nature of Linux containers, cannot be used by an LXC. On the other hand, containers can share spare resources so are exceptionally efficient, highly scalable and easy to automate with very small footprints, so can be useful for components that need to scale horizontally, such as your graph nodes and indexer services. Depending on your own infrastucture and the performance of individual components, you may find that specific components required migration from container to VM if they become particularly resource-intensive e.g. when you have very high query load you might need to move your query nodes to a virtual machine.
 
 
@@ -31,7 +34,7 @@ Excluding the Ethereum node, the recommended total compute for the infrastructur
 
 (Table courtesy of @trader-payne at Stakesquid, see Stakesquid's Graph Protocol on Docker guide [here](https://github.com/StakeSquid/graphprotocol-testnet-docker))
 
-How you choose to cut up the resources is up to you, however the specs for the database are documented below.
+How you choose to cut up the resources is up to you. Below are the architecture and specs that work for wavefive.
 
 ## Infrastructure components
 
