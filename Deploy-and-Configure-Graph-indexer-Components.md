@@ -197,3 +197,5 @@ As per other Indexer components, install as root and install all the pre-req sof
 `npm install -g @graphprotocol indexer-cli@0.12.0`
 
 You can check the software is installed correctly with `graph --help` and `graph indexer --help`
+
+You are now ready to connect to your indexer-agent using `graph indexer connect http://graph-test-agent-0:18000` once your agent is up and running.
