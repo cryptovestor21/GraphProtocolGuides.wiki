@@ -73,13 +73,13 @@ For the purposes of this guide, the following reference architecture will be use
 
 |Component   |Platform   |Spec   |
 |---|---|---|
-|graph-test-eth-0 (OpenEthereum 3.0.1, trace enabled)   |VM   |32vcpu, 64GBram, 12TB dedicated ZFS RaidZ1   |
-|graph-test-postgres-0 (graph-node, graph-agent DBs)   |VM   |32vcpu, 32GBram, Thin-provisioned 2TB shared ZFS RaidZ1   |
-|graph-test-node-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
-|graph-test-node-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
-|graph-test-qnode-0   |LXC   |16vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ1   |
-|graph-test-agent-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 8GB shared ZFS RaidZ1   |
-|graph-test-service-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 4GB shared ZFS RaidZ1   |
-|graph-test-service-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 4GB shared ZFS RaidZ1   |
-|graph-test-nginx-0   |LXC   |4vcpu, 4GBram, Thin-provisioned 4GB shared ZFS RaidZ1   |
-|graph-test-client-0   |LXC   |2vcpu, 1GBram, Thin-provisioned 4GB shared ZFS RaidZ1   |
+|graph-test-eth-0 (OpenEthereum 3.0.1, trace enabled)   |VM   |32vcpu, 64GBram, 12TB dedicated ZFS RaidZ2   |
+|graph-test-postgres-0 (graph-node, graph-agent DBs)   |VM   |32vcpu, 32GBram, Thin-provisioned 2TB shared ZFS RaidZ2   |
+|graph-test-node-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ2   |
+|graph-test-node-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ2   |
+|graph-test-qnode-0   |LXC   |16vcpu, 8GBram, Thin-provisioned 16GB shared ZFS RaidZ2   |
+|graph-test-agent-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 8GB shared ZFS RaidZ2   |
+|graph-test-service-0   |LXC   |8vcpu, 8GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
+|graph-test-service-1   |LXC   |8vcpu, 8GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
+|graph-test-nginx-0   |LXC   |4vcpu, 4GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
+|graph-test-client-0   |LXC   |2vcpu, 1GBram, Thin-provisioned 4GB shared ZFS RaidZ2   |
