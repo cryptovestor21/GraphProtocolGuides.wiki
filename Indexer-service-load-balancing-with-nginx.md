@@ -37,7 +37,7 @@ In the *graph-load-balancer.conf* you’ll need to define the following two se
       server graph-test-service-1:7600;
    }
 
-   # This server accepts all traffic to port 80 and passes it to the upstream. 
+   # This server accepts all traffic to port 7600 and passes it to the upstream. 
    # Notice that the upstream name and the proxy_pass need to match.
 
    server {
