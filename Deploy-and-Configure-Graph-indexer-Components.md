@@ -198,4 +198,4 @@ As per other Indexer components, install as root and install all the pre-req sof
 
 You can check the software is installed correctly with `graph --help` and `graph indexer --help`
 
-You are now ready to connect to your indexer-agent using `graph indexer connect http://graph-test-agent-0:18000` once your agent is up and running.
+You are now ready to connect to your indexer-agent using `graph indexer connect http://graph-test-agent-0:18000` once your agent is up and running. Assuming you are deploying to testnet, you need to follow [this](https://github.com/graphprotocol/indexer/blob/main/docs/networks.md#testnet-httpstestnetthegraphcom-rinkeby) guide for getting set up on chain before you start any graph components.
