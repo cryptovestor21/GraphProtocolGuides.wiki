@@ -24,6 +24,11 @@ Additional packages that need to be installed:
 
 **Important:** Due to the inclusion of a Rust build process in the NPM install for many graph indexer components, it is necessary to complete the install process logged in as root. Using `sudo` is not sufficient. Once the indexer software is installed, you are free to run it with any user account you like. If somebody knows how to overcome this need to use a root account and has tested their solution, please submit a PR.
 
+Install curl:
+```
+apt install curl
+```
+
 Latest version of node and npm:
 ```
 curl -sL https://deb.nodesource.com/setup_14.x | \sudo -E bash - && \
